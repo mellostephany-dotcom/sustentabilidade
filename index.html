@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brasil Sustentável</title>
+    <!-- Link para o arquivo CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- CABEÇALHO DO SITE - Menu de navegação -->
+    <header>
+        <nav class="menu">
+            <div class="logo">
+                <h1>🌿 Brasil Sustentável</h1>
+            </div>
+            <!-- Menu hamburguer para mobile -->
+            <div class="menu-hamburguer" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <!-- Links do menu -->
+            <ul class="menu-links" id="menuLinks">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#slide1">O Desafio</a></li>
+                <li><a href="#slide2">Produzir</a></li>
+                <li><a href="#slide3">Preservar</a></li>
+                <li><a href="#slide4">Equilíbrio</a></li>
+                <li><a href="#slide5">Conclusão</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL - 5 slides/páginas -->
+    <main>
+        <!-- SLIDE 1 - Página Inicial / Introdução -->
+        <section id="home" class="slide">
+            <div class="conteudo-slide">
+                <h2>🌱 Brasil Sustentável</h2>
+                <h3>"Produzir para Crescer, Preservar para Viver"</h3>
+                <p class="subtitulo">Um equilíbrio necessário para o futuro do nosso país</p>
+                
+                <!-- Bullet points da apresentação -->
+                <div class="topicos">
+                    <div class="topico" onclick="mostrarMensagem('desafio')">
+                        <span>🌎</span>
+                        <p>O desafio do desenvolvimento sustentável</p>
+                    </div>
+                    <div class="topico" onclick="mostrarMensagem('producao')">
+                        <span>🏭</span>
+                        <p>Produção responsável</p>
+                    </div>
+                    <div class="topico" onclick="mostrarMensagem('preservacao')">
+                        <span>🌳</span>
+                        <p>Preservação ambiental</p>
+                    </div>
+                    <div class="topico" onclick="mostrarMensagem('futuro')">
+                        <span>🤝</span>
+                        <p>O futuro que queremos</p>
+                    </div>
+                </div>
+                <!-- Área para mostrar mensagens do JavaScript -->
+                <div id="mensagem" class="mensagem"></div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2 - O Desafio -->
+        <section id="slide1" class="slide">
+            <div class="conteudo-slide">
+                <h2>📊 O Desafio Brasileiro</h2>
+                <div class="cards-container">
+                    <div class="card" onmouseover="mudarCor(this)" onmouseout="voltarCor(this)">
+                        <h4>Crescimento Econômico</h4>
+                        <ul>
+                            <li>8ª maior economia do mundo</li>
+                            <li>Precisamos gerar empregos</li>
+                            <li>Indústria e agricultura fortes</li>
+                        </ul>
+                    </div>
+                    <div class="card" onmouseover="mudarCor(this)" onmouseout="voltarCor(this)">
+                        <h4>Desafios Ambientais</h4>
+                        <ul>
+                            <li>Desmatamento na Amazônia</li>
+                            <li>Mudanças climáticas</li>
+                            <li>Poluição das cidades</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3 - Produzir para Crescer -->
+        <section id="slide2" class="slide">
+            <div class="conteudo-slide">
+                <h2>🏭 Produzir para Crescer</h2>
+                <div class="topicos-lista">
+                    <div class="item-lista" onclick="destacarItem(this)">
+                        <span class="numero">1</span>
+                        <p><strong>Agricultura Sustentável:</strong> Plantio direto, rotação de culturas</p>
+                    </div>
+                    <div class="item-lista" onclick="destacarItem(this)">
+                        <span class="numero">2</span>
+                        <p><strong>Energia Limpa:</strong> Investir em solar, eólica e biomassa</p>
+                    </div>
+                    <div class="item-lista" onclick="destacarItem(this)">
+                        <span class="numero">3</span>
+                        <p><strong>Indústria Verde:</strong> Reciclagem e reuso de materiais</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4 - Preservar para Viver -->
+        <section id="slide3" class="slide">
+            <div class="conteudo-slide">
+                <h2>🌳 Preservar para Viver</h2>
+                <div class="grid-preservacao">
+                    <div class="item-preservacao" onclick="toggleDetalhe(this)">
+                        <h4>🌊 Água</h4>
+                        <p class="resumo">Proteger nascentes e rios</p>
+                        <p class="detalhe" style="display: none;">Brasil tem 12% da água doce do mundo. Precisamos cuidar!</p>
+                    </div>
+                    <div class="item-preservacao" onclick="toggleDetalhe(this)">
+                        <h4>🌳 Florestas</h4>
+                        <p class="resumo">Combater desmatamento</p>
+                        <p class="detalhe" style="display: none;">60% do território brasileiro é coberto por florestas</p>
+                    </div>
+                    <div class="item-preservacao" onclick="toggleDetalhe(this)">
+                        <h4>🦜 Biodiversidade</h4>
+                        <p class="resumo">Proteger espécies nativas</p>
+                        <p class="detalhe" style="display: none;">Maior biodiversidade do planeta: 20% das espécies</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5 - Equilíbrio e Conclusão -->
+        <section id="slide4" class="slide">
+            <div class="conteudo-slide">
+                <h2>⚖️ O Equilíbrio</h2>
+                <div class="grafico-simples" onclick="animarGrafico()">
+                    <div class="barras">
+                        <div class="barra" id="barra1" style="height: 80px;">Crescer</div>
+                        <div class="barra" id="barra2" style="height: 80px;">Preservar</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6 - Conclusão (opcional, mas incluímos) -->
+        <section id="slide5" class="slide">
+            <div class="conteudo-slide">
+                <h2>🎯 Conclusão</h2>
+                <div class="citacao" onclick="mudarCitacao()">
+                    <p id="citacao-texto">"Desenvolvimento sustentável não é um ponto de chegada, mas um caminho que precisamos construir juntos."</p>
+                    <button class="btn-mudar" onclick="mudarCitacao()">Outra citação</button>
+                </div>
+                <p class="chamada-final">🌱 Pequenas ações, grandes mudanças! 🌱</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>© 2024 - Stephanty | 2º ano Ensino Médio</p>
+        <p>Trabalho sobre Brasil Sustentável</p>
+    </footer>
+
+    <!-- Link para o arquivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

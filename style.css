@@ -1,0 +1,416 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* VARIÁVEIS DE COR - Todos os tons de azul que você gosta */
+:root {
+    --azul-escuro: #0a2f44;     /* Azul mais escuro para títulos */
+    --azul-medio: #1e4b6e;      /* Azul médio para menus */
+    --azul-claro: #3498db;      /* Azul claro para destaques */
+    --azul-bebe: #9ac9f0;        /* Azul bebê para fundos */
+    --azul-gelo: #d4e6f1;       /* Azul gelo para cards */
+    --branco-azulado: #f0f8ff;  /* Branco com tom de azul */
+}
+
+/* ESTILOS GERAIS DO CORPO */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--azul-escuro);
+    background-color: var(--branco-azulado);
+}
+
+/* MENU DE NAVEGAÇÃO */
+header {
+    background-color: var(--azul-medio);
+    color: white;
+    padding: 1rem;
+    position: fixed;  /* Menu fixo no topo */
+    width: 100%;
+    top: 0;
+    z-index: 1000;    /* Fica acima de outros elementos */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    color: white;
+}
+
+/* Menu normal para desktop */
+.menu-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.menu-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;  /* Transição suave */
+}
+
+.menu-links a:hover {
+    color: var(--azul-bebe);  /* Muda cor ao passar o mouse */
+}
+
+/* Menu hamburguer - aparece só no mobile */
+.menu-hamburguer {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.menu-hamburguer span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* SEÇÕES (SLIDES) */
+.slide {
+    min-height: 100vh;  /* Cada slide ocupa a tela toda */
+    padding: 80px 20px 40px;  /* Espaço para o menu fixo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Cores alternadas para os slides */
+.slide:nth-child(odd) {
+    background-color: white;
+}
+
+.slide:nth-child(even) {
+    background-color: var(--azul-gelo);
+}
+
+/* CONTEÚDO DOS SLIDES */
+.conteudo-slide {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* TÍTULOS E TEXTOS */
+h2 {
+    color: var(--azul-escuro);
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+h3 {
+    color: var(--azul-medio);
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.subtitulo {
+    text-align: center;
+    color: var(--azul-medio);
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+}
+
+/* TÓPICOS/ CARDS */
+.topicos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.topico {
+    background: var(--azul-gelo);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;  /* Mostra que é clicável */
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--azul-claro);
+}
+
+.topico:hover {
+    transform: translateY(-5px);  /* Efeito de levantar */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.topico span {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+/* CARDS PARA O SLIDE 1 */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    border-left: 5px solid var(--azul-claro);
+}
+
+.card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+}
+
+.card h4 {
+    color: var(--azul-escuro);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.card ul {
+    list-style-position: inside;
+    color: var(--azul-medio);
+}
+
+.card li {
+    margin: 0.5rem 0;
+}
+
+/* LISTAS COM NUMERAÇÃO */
+.topicos-lista {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.item-lista {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: white;
+    margin: 1rem 0;
+    padding: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1px solid var(--azul-claro);
+}
+
+.item-lista:hover {
+    background: var(--azul-claro);
+    color: white;
+}
+
+.item-lista:hover p {
+    color: white;
+}
+
+.numero {
+    background: var(--azul-escuro);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* GRID DE PRESERVAÇÃO */
+.grid-preservacao {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.item-preservacao {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid var(--azul-claro);
+}
+
+.item-preservacao:hover {
+    background: var(--azul-bebe);
+}
+
+.item-preservacao h4 {
+    color: var(--azul-escuro);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.detalhe {
+    color: var(--azul-medio);
+    font-style: italic;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--azul-gelo);
+    border-radius: 8px;
+}
+
+/* GRÁFICO SIMPLES */
+.grafico-simples {
+    margin: 3rem auto;
+    max-width: 600px;
+    cursor: pointer;
+}
+
+.barras {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 3rem;
+    height: 200px;
+}
+
+.barra {
+    width: 100px;
+    background: var(--azul-claro);
+    color: white;
+    text-align: center;
+    padding: 0.5rem;
+    border-radius: 8px 8px 0 0;
+    transition: height 0.5s;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+/* CITAÇÃO */
+.citacao {
+    background: var(--azul-gelo);
+    padding: 3rem;
+    border-radius: 20px;
+    margin: 2rem 0;
+    text-align: center;
+    font-size: 1.3rem;
+    font-style: italic;
+    position: relative;
+}
+
+.btn-mudar {
+    background: var(--azul-escuro);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    margin-top: 1rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+.btn-mudar:hover {
+    background: var(--azul-medio);
+}
+
+/* MENSAGEM DO JAVASCRIPT */
+.mensagem {
+    background: var(--azul-escuro);
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    margin: 1rem 0;
+    display: none;
+}
+
+.mensagem.mostrar {
+    display: block;
+    animation: slideIn 0.5s;
+}
+
+/* ANIMAÇÕES */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RODAPÉ */
+footer {
+    background: var(--azul-escuro);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+}
+
+/* DESIGN RESPONSIVO - PARA DISPOSITIVOS MÓVEIS */
+@media screen and (max-width: 768px) {
+    /* Ajustes do menu para mobile */
+    .menu-hamburguer {
+        display: flex;
+    }
+
+    .menu-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--azul-medio);
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+        gap: 1.5rem;
+    }
+
+    .menu-links.ativo {
+        display: flex;
+    }
+
+    /* Ajustes de tamanho de fonte */
+    h2 {
+        font-size: 2rem;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+    }
+
+    /* Ajustes nos cards */
+    .topicos, .cards-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* Ajuste nas barras do gráfico */
+    .barra {
+        width: 70px;
+        font-size: 0.8rem;
+    }
+}
+
+/* PARA TABLETS */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .topicos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
